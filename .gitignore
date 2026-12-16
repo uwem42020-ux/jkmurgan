@@ -39,3 +39,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local raw property images (clean copies are in public/property)
+/property
+
+# raw original public images (clean copies are in public/images)
+/public/banner.png
+/public/banner 2.png
+/public/banner 3.png
+/public/A4 Flayer.png
+/public/square Flayer.png

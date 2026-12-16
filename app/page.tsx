@@ -1,69 +1,307 @@
+"use client";
+
 import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { allProperties } from "./properties/data";
+import Footer from "./components/Footer";
+
+const banners = [
+  "/images/banner-1.png",
+  "/images/banner-2.png",
+  "/images/banner-3.png",
+];
 
 export default function Home() {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [currentBanner, setCurrentBanner] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentBanner((prev) => (prev + 1) % banners.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const featured = allProperties.slice(0, 3);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <main className="min-h-screen bg-black text-white">
+      {/* Header */}
+      <header
+        className={`fixed top-0 left-0 z-50 flex w-full items-center justify-between px-6 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          scrolled
+            ? "bg-white py-3 shadow-[0_2px_20px_rgba(0,0,0,0.08)]"
+            : "bg-transparent py-5"
+        }`}
+      >
+        <Link href="/" className="flex items-center shrink-0">
+          <div
+            className={`relative transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              scrolled ? "h-10 w-[145px]" : "h-12 w-[174px]"
+            }`}
           >
             <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+              src={scrolled ? "/logoblack.png" : "/logowhite.png"}
+              alt="JK Murgan Estate"
+              fill
+              sizes="200px"
+              className="object-contain object-left"
+              priority
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          </div>
+        </Link>
+
+        <nav
+          className={`hidden items-center gap-7 text-sm font-medium lg:flex transition-colors duration-500 ${
+            scrolled ? "text-black" : "text-white"
+          }`}
+        >
+          <Link href="/" className="relative group hover:text-red-600 transition-colors">
+            Home
+            <span className="absolute -bottom-1 left-0 h-[2px] w-0 bg-red-600 transition-all duration-300 group-hover:w-full" />
+          </Link>
+          <Link href="#" className="relative group hover:text-red-600 transition-colors">
+            About Us
+            <span className="absolute -bottom-1 left-0 h-[2px] w-0 bg-red-600 transition-all duration-300 group-hover:w-full" />
+          </Link>
+          <Link href="/properties" className="relative group hover:text-red-600 transition-colors">
+            Properties
+            <span className="absolute -bottom-1 left-0 h-[2px] w-0 bg-red-600 transition-all duration-300 group-hover:w-full" />
+          </Link>
+          <Link href="#" className="relative group hover:text-red-600 transition-colors">
+            Our Offices
+            <span className="absolute -bottom-1 left-0 h-[2px] w-0 bg-red-600 transition-all duration-300 group-hover:w-full" />
+          </Link>
+          <Link href="#" className="relative group hover:text-red-600 transition-colors">
+            Blog
+            <span className="absolute -bottom-1 left-0 h-[2px] w-0 bg-red-600 transition-all duration-300 group-hover:w-full" />
+          </Link>
+          <Link href="#" className="hover:text-red-600 transition-colors">Login</Link>
+          <Link href="#" className="hover:text-red-600 transition-colors">Register</Link>
+          <Link
+            href="#"
+            className="rounded-lg bg-red-600 px-5 py-2.5 font-semibold text-white shadow-md shadow-red-600/20 transition-all duration-300 hover:bg-red-700 active:scale-95"
           >
-            Documentation
-          </a>
+            Earn with us
+          </Link>
+        </nav>
+
+        <button
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          aria-label="Toggle Menu"
+          className={`flex lg:hidden h-11 w-11 items-center justify-center rounded-xl transition-all duration-300 active:scale-95 ${
+            scrolled
+              ? "bg-black text-white shadow-sm"
+              : "bg-white/10 text-white backdrop-blur-md border border-white/15"
+          }`}
+        >
+          <div className="flex flex-col items-center justify-center gap-1.5 w-5">
+            <span className={`block h-0.5 w-full bg-current rounded-full transition-all duration-300 ${mobileMenuOpen ? "translate-y-2 rotate-45" : ""}`} />
+            <span className={`block h-0.5 w-full bg-current rounded-full transition-all duration-300 ${mobileMenuOpen ? "opacity-0" : ""}`} />
+            <span className={`block h-0.5 w-full bg-current rounded-full transition-all duration-300 ${mobileMenuOpen ? "-translate-y-2 -rotate-45" : ""}`} />
+          </div>
+        </button>
+      </header>
+
+      {/* Mobile Drawer */}
+      <div
+        className={`fixed inset-0 z-40 bg-black/60 backdrop-blur-sm transition-opacity duration-300 lg:hidden ${
+          mobileMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        }`}
+        onClick={() => setMobileMenuOpen(false)}
+      />
+      <div
+        className={`fixed top-0 right-0 z-50 h-full w-72 bg-black border-l border-white/10 p-6 pt-24 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
+          mobileMenuOpen ? "translate-x-0" : "translate-x-full"
+        }`}
+      >
+        <div className="flex flex-col gap-5 text-lg font-medium text-white">
+          <Link href="/" onClick={() => setMobileMenuOpen(false)} className="hover:text-red-500">Home</Link>
+          <Link href="#" onClick={() => setMobileMenuOpen(false)} className="hover:text-red-500">About Us</Link>
+          <Link href="/properties" onClick={() => setMobileMenuOpen(false)} className="hover:text-red-500">Properties</Link>
+          <Link href="#" onClick={() => setMobileMenuOpen(false)} className="hover:text-red-500">Our Offices</Link>
+          <Link href="#" onClick={() => setMobileMenuOpen(false)} className="hover:text-red-500">Blog</Link>
+          <hr className="border-white/10 my-1" />
+          <Link href="#" onClick={() => setMobileMenuOpen(false)} className="hover:text-red-500">Login</Link>
+          <Link href="#" onClick={() => setMobileMenuOpen(false)} className="hover:text-red-500">Register</Link>
+          <Link
+            href="#"
+            onClick={() => setMobileMenuOpen(false)}
+            className="mt-2 rounded-xl bg-red-600 px-5 py-3 text-center font-semibold text-white shadow-lg shadow-red-600/30 hover:bg-red-700"
+          >
+            Earn with us
+          </Link>
         </div>
-      </main>
-    </div>
+      </div>
+
+      {/* Hero Banner Slider */}
+      <section className="relative h-screen min-h-[600px] w-full overflow-hidden">
+        {banners.map((banner, index) => (
+          <div
+            key={banner}
+            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+              currentBanner === index ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            <Image
+              src={banner}
+              alt={`Banner ${index + 1}`}
+              fill
+              sizes="100vw"
+              className="object-cover"
+              priority
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/60" />
+          </div>
+        ))}
+
+        <div className="relative z-10 flex h-full flex-col justify-center px-6 md:px-16 lg:px-24">
+          <span className="mb-4 inline-block w-fit rounded-full border border-red-500/40 bg-red-600/20 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-red-400">
+            Smart Estate Living
+          </span>
+          <h1 className="max-w-3xl text-4xl font-bold leading-tight md:text-6xl">
+            Find Your <span className="text-red-500">Smart Home</span> with JK Murgan Estate
+          </h1>
+          <p className="mt-6 max-w-xl text-lg text-gray-300">
+            Modern smart homes, duplexes, and flats across Abuja — secure, convenient, and built for the future.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Link
+              href="/properties"
+              className="rounded-xl bg-red-600 px-8 py-3.5 font-semibold text-white shadow-lg shadow-red-600/30 transition-all duration-300 hover:bg-red-700 active:scale-95"
+            >
+              View Properties
+            </Link>
+            <Link
+              href="#featured"
+              className="rounded-xl border border-white/30 bg-white/5 px-8 py-3.5 font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:bg-white/10"
+            >
+              Explore Featured
+            </Link>
+          </div>
+        </div>
+
+        {/* Dots */}
+        <div className="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 gap-2">
+          {banners.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => setCurrentBanner(index)}
+              aria-label={`Go to banner ${index + 1}`}
+              className={`h-2 rounded-full transition-all duration-500 ${
+                currentBanner === index ? "w-8 bg-red-500" : "w-2 bg-white/40"
+              }`}
+            />
+          ))}
+        </div>
+      </section>
+
+      {/* Smart Estate About / Square Design Section */}
+      <section className="mx-auto max-w-7xl px-6 py-20">
+        <div className="grid items-center gap-12 md:grid-cols-2">
+          <div className="relative">
+            <div className="relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-2xl border border-white/10 bg-white/5">
+              <Image
+                src="/images/square.png"
+                alt="JK Murgan Estate Smart Living"
+                fill
+                sizes="(max-width: 768px) 100vw, 500px"
+                className="object-cover"
+              />
+            </div>
+          </div>
+          <div>
+            <span className="text-xs font-semibold uppercase tracking-widest text-red-500">
+              About JK Murgan Estate
+            </span>
+            <h2 className="mt-3 text-3xl font-bold md:text-4xl">
+              Building <span className="text-red-500">Smart</span> Homes for Modern Nigeria
+            </h2>
+            <p className="mt-5 leading-relaxed text-gray-300">
+              We specialize in modern smart homes and real estate solutions across Abuja — integrating smart security, solar pre-wiring, automated controls, and energy-efficient designs into every property we deliver.
+            </p>
+            <p className="mt-4 text-xs text-gray-500">
+              (A subsidiary of JK Murgan Creative Hub LTD)
+            </p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link
+                href="/properties"
+                className="rounded-lg bg-red-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-red-700"
+              >
+                Browse Properties
+              </Link>
+              <Link
+                href="#"
+                className="rounded-lg border border-white/20 px-6 py-3 font-semibold text-white transition-colors hover:bg-white/10"
+              >
+                Learn More
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Properties */}
+      <section id="featured" className="mx-auto max-w-7xl px-6 py-16">
+        <div className="mb-10 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+          <div>
+            <span className="text-xs font-semibold uppercase tracking-widest text-red-500">
+              Featured
+            </span>
+            <h2 className="mt-2 text-3xl font-bold md:text-4xl">
+              Smart <span className="text-red-500">Properties</span>
+            </h2>
+          </div>
+          <Link
+            href="/properties"
+            className="inline-block rounded-lg border border-red-600/60 px-6 py-2.5 text-sm font-semibold text-red-500 transition-colors hover:bg-red-600 hover:text-white"
+          >
+            View All Properties
+          </Link>
+        </div>
+
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {featured.map((prop) => (
+            <Link
+              key={prop.id}
+              href={`/properties/${prop.id}`}
+              className="group block overflow-hidden rounded-2xl border border-white/10 bg-white/5 transition-all duration-300 hover:border-red-500/50 hover:bg-white/[0.08] hover:-translate-y-1"
+            >
+              <div className="relative h-56 w-full overflow-hidden">
+                <Image
+                  src={prop.image}
+                  alt={prop.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <span className="absolute left-3 top-3 rounded-full bg-red-600 px-3 py-1 text-xs font-semibold text-white shadow-md">
+                  Smart Home
+                </span>
+              </div>
+              <div className="p-5">
+                <h3 className="text-lg font-semibold text-white">{prop.title}</h3>
+                <p className="mt-1 text-sm text-gray-400">{prop.location}</p>
+                <p className="mt-3 text-2xl font-bold text-red-500">{prop.price}</p>
+                <span className="mt-4 block w-full rounded-lg border border-red-600/60 py-2.5 text-center text-sm font-semibold text-red-500 transition-all duration-300 group-hover:bg-red-600 group-hover:text-white">
+                  View Property
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <Footer />
+    </main>
   );
 }
