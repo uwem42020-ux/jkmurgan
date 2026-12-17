@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { getPropertyById } from "../data";
+import Footer from "../../components/Footer";
 
 function PropertyDetailContent() {
   const params = useParams();
@@ -12,6 +13,7 @@ function PropertyDetailContent() {
   const property = getPropertyById(id);
 
   const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -21,13 +23,13 @@ function PropertyDetailContent() {
 
   if (!property) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-black text-white px-6 text-center">
+      <main className="flex min-h-screen flex-col items-center justify-center bg-black text-white px-6 text-center">
         <h1 className="text-3xl font-bold mb-4">Property Not Found</h1>
         <p className="text-gray-400 mb-8">The property you are looking for does not exist.</p>
         <Link href="/properties" className="rounded-lg bg-red-600 px-6 py-3 font-semibold text-white hover:bg-red-700">
           Back to Properties
         </Link>
-      </div>
+      </main>
     );
   }
 
@@ -62,7 +64,7 @@ function PropertyDetailContent() {
           }`}
         >
           <Link href="/" className="hover:text-red-600 transition-colors">Home</Link>
-          <Link href="#" className="hover:text-red-600 transition-colors">About Us</Link>
+          <Link href="/about" className="hover:text-red-600 transition-colors">About Us</Link>
           <Link href="/properties" className="text-red-600 transition-colors">Properties</Link>
           <Link href="#" className="hover:text-red-600 transition-colors">Our Offices</Link>
           <Link href="#" className="hover:text-red-600 transition-colors">Blog</Link>
@@ -75,7 +77,50 @@ function PropertyDetailContent() {
             Earn with us
           </Link>
         </nav>
+
+        <button
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          aria-label="Toggle Menu"
+          className={`flex lg:hidden h-11 w-11 items-center justify-center rounded-xl transition-all duration-300 active:scale-95 ${
+            scrolled
+              ? "bg-black text-white shadow-sm"
+              : "bg-white/10 text-white backdrop-blur-md border border-white/15"
+          }`}
+        >
+          <div className="flex flex-col items-center justify-center gap-1.5 w-5">
+            <span className={`block h-0.5 w-full bg-current rounded-full transition-all duration-300 ${mobileMenuOpen ? "translate-y-2 rotate-45" : ""}`} />
+            <span className={`block h-0.5 w-full bg-current rounded-full transition-all duration-300 ${mobileMenuOpen ? "opacity-0" : ""}`} />
+            <span className={`block h-0.5 w-full bg-current rounded-full transition-all duration-300 ${mobileMenuOpen ? "-translate-y-2 -rotate-45" : ""}`} />
+          </div>
+        </button>
       </header>
+
+      {/* Mobile Drawer */}
+      <div
+        className={`fixed inset-0 z-40 bg-black/60 backdrop-blur-sm transition-opacity duration-300 lg:hidden ${
+          mobileMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        }`}
+        onClick={() => setMobileMenuOpen(false)}
+      />
+      <div
+        className={`fixed top-0 right-0 z-50 h-full w-72 bg-black border-l border-white/10 p-6 pt-24 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
+          mobileMenuOpen ? "translate-x-0" : "translate-x-full"
+        }`}
+      >
+        <div className="flex flex-col gap-5 text-lg font-medium text-white">
+          <Link href="/" onClick={() => setMobileMenuOpen(false)} className="hover:text-red-500">Home</Link>
+          <Link href="/about" onClick={() => setMobileMenuOpen(false)} className="hover:text-red-500">About Us</Link>
+          <Link href="/properties" onClick={() => setMobileMenuOpen(false)} className="text-red-500">Properties</Link>
+          <Link href="#" onClick={() => setMobileMenuOpen(false)} className="hover:text-red-500">Our Offices</Link>
+          <Link href="#" onClick={() => setMobileMenuOpen(false)} className="hover:text-red-500">Blog</Link>
+          <hr className="border-white/10 my-1" />
+          <Link href="#" onClick={() => setMobileMenuOpen(false)} className="hover:text-red-500">Login</Link>
+          <Link href="#" onClick={() => setMobileMenuOpen(false)} className="hover:text-red-500">Register</Link>
+          <Link href="#" onClick={() => setMobileMenuOpen(false)} className="mt-2 rounded-xl bg-red-600 px-5 py-3 text-center font-semibold text-white shadow-lg shadow-red-600/30 hover:bg-red-700">
+            Earn with us
+          </Link>
+        </div>
+      </div>
 
       {/* Content */}
       <section className="mx-auto max-w-6xl px-6 pt-32 pb-20">
@@ -146,13 +191,15 @@ function PropertyDetailContent() {
 
             <div className="pt-8 flex flex-col sm:flex-row gap-4">
               <a
-                href="#"
+                href="https://wa.me/2348036772195"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex-1 rounded-xl bg-red-600 py-3.5 text-center font-semibold text-white shadow-lg shadow-red-600/30 transition-all duration-300 hover:bg-red-700 active:scale-[0.98]"
               >
                 Book Inspection
               </a>
               <a
-                href="#"
+                href="mailto:info@jkmurgan.com"
                 className="flex-1 rounded-xl border border-white/20 py-3.5 text-center font-semibold text-white transition-all duration-300 hover:bg-white/10"
               >
                 Contact Agent
@@ -162,9 +209,7 @@ function PropertyDetailContent() {
         </div>
       </section>
 
-      <footer className="border-t border-white/10 px-6 py-8 text-center text-sm text-gray-500">
-        © 2026 JK Murgan Real Estate. All rights reserved.
-      </footer>
+      <Footer />
     </main>
   );
 }

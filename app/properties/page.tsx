@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { allProperties } from "./data";
+import Footer from "../components/Footer";
 
 export default function PropertiesPage() {
   const [scrolled, setScrolled] = useState(false);
@@ -54,7 +55,7 @@ export default function PropertiesPage() {
           }`}
         >
           <Link href="/" className="hover:text-red-600 transition-colors">Home</Link>
-          <Link href="#" className="hover:text-red-600 transition-colors">About Us</Link>
+          <Link href="/about" className="hover:text-red-600 transition-colors">About Us</Link>
           <Link href="/properties" className="text-red-600 transition-colors">Properties</Link>
           <Link href="#" className="hover:text-red-600 transition-colors">Our Offices</Link>
           <Link href="#" className="hover:text-red-600 transition-colors">Blog</Link>
@@ -99,7 +100,7 @@ export default function PropertiesPage() {
       >
         <div className="flex flex-col gap-5 text-lg font-medium text-white">
           <Link href="/" onClick={() => setMobileMenuOpen(false)} className="hover:text-red-500">Home</Link>
-          <Link href="#" onClick={() => setMobileMenuOpen(false)} className="hover:text-red-500">About Us</Link>
+          <Link href="/about" onClick={() => setMobileMenuOpen(false)} className="hover:text-red-500">About Us</Link>
           <Link href="/properties" onClick={() => setMobileMenuOpen(false)} className="text-red-500">Properties</Link>
           <Link href="#" onClick={() => setMobileMenuOpen(false)} className="hover:text-red-500">Our Offices</Link>
           <Link href="#" onClick={() => setMobileMenuOpen(false)} className="hover:text-red-500">Blog</Link>
@@ -185,10 +186,7 @@ export default function PropertiesPage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-white/10 px-6 py-8 text-center text-sm text-gray-500">
-        © 2026 JK Murgan Real Estate. All rights reserved.
-      </footer>
+      <Footer />
     </main>
   );
 }

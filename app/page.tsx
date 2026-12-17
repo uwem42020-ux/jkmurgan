@@ -33,7 +33,7 @@ export default function Home() {
   const featured = allProperties.slice(0, 3);
 
   return (
-    <main className="min-h-screen bg-black text-white">
+    <main className="min-h-screen bg-black text-white overflow-x-hidden">
       {/* Header */}
       <header
         className={`fixed top-0 left-0 z-50 flex w-full items-center justify-between px-6 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -68,7 +68,7 @@ export default function Home() {
             Home
             <span className="absolute -bottom-1 left-0 h-[2px] w-0 bg-red-600 transition-all duration-300 group-hover:w-full" />
           </Link>
-          <Link href="#" className="relative group hover:text-red-600 transition-colors">
+          <Link href="/about" className="relative group hover:text-red-600 transition-colors">
             About Us
             <span className="absolute -bottom-1 left-0 h-[2px] w-0 bg-red-600 transition-all duration-300 group-hover:w-full" />
           </Link>
@@ -125,7 +125,7 @@ export default function Home() {
       >
         <div className="flex flex-col gap-5 text-lg font-medium text-white">
           <Link href="/" onClick={() => setMobileMenuOpen(false)} className="hover:text-red-500">Home</Link>
-          <Link href="#" onClick={() => setMobileMenuOpen(false)} className="hover:text-red-500">About Us</Link>
+          <Link href="/about" onClick={() => setMobileMenuOpen(false)} className="hover:text-red-500">About Us</Link>
           <Link href="/properties" onClick={() => setMobileMenuOpen(false)} className="hover:text-red-500">Properties</Link>
           <Link href="#" onClick={() => setMobileMenuOpen(false)} className="hover:text-red-500">Our Offices</Link>
           <Link href="#" onClick={() => setMobileMenuOpen(false)} className="hover:text-red-500">Blog</Link>
@@ -159,13 +159,13 @@ export default function Home() {
               className="object-cover"
               priority
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-transparent" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/60" />
+            <div className="absolute inset-0 bg-gradient-to-r from-black via-black/75 to-black/20" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/50" />
           </div>
         ))}
 
         <div className="relative z-10 flex h-full flex-col justify-center px-6 md:px-16 lg:px-24">
-          <span className="mb-4 inline-block w-fit rounded-full border border-red-500/40 bg-red-600/20 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-red-400">
+          <span className="mb-4 inline-block w-fit rounded-full border border-red-500/40 bg-red-600/20 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-red-400 backdrop-blur-sm">
             Smart Estate Living
           </span>
           <h1 className="max-w-3xl text-4xl font-bold leading-tight md:text-6xl">
@@ -182,10 +182,10 @@ export default function Home() {
               View Properties
             </Link>
             <Link
-              href="#featured"
+              href="/about"
               className="rounded-xl border border-white/30 bg-white/5 px-8 py-3.5 font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:bg-white/10"
             >
-              Explore Featured
+              Learn About Us
             </Link>
           </div>
         </div>
@@ -205,7 +205,24 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Smart Estate About / Square Design Section */}
+      {/* Smart Stats Strip */}
+      <section className="border-y border-white/10 bg-gradient-to-r from-red-950/40 via-black to-red-950/40">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-6 py-10 md:grid-cols-4">
+          {[
+            { value: "16+", label: "Smart Properties" },
+            { value: "4", label: "Prime Locations" },
+            { value: "100%", label: "Smart Ready" },
+            { value: "24/7", label: "Support & Security" },
+          ].map((stat) => (
+            <div key={stat.label} className="text-center">
+              <p className="text-3xl font-bold text-red-500 md:text-4xl">{stat.value}</p>
+              <p className="mt-1 text-xs uppercase tracking-wider text-gray-400">{stat.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* About / Square Design Section */}
       <section className="mx-auto max-w-7xl px-6 py-20">
         <div className="grid items-center gap-12 md:grid-cols-2">
           <div className="relative">
@@ -240,18 +257,119 @@ export default function Home() {
                 Browse Properties
               </Link>
               <Link
-                href="#"
+                href="/about"
                 className="rounded-lg border border-white/20 px-6 py-3 font-semibold text-white transition-colors hover:bg-white/10"
               >
-                Learn More
+                More About Us
               </Link>
             </div>
           </div>
         </div>
       </section>
 
+      {/* Vision & Mission */}
+      <section className="border-y border-white/10 bg-white/[0.02] px-6 py-20">
+        <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-2">
+          <div className="rounded-2xl border border-white/10 bg-white/5 p-8 transition-all duration-300 hover:border-red-500/40">
+            <span className="text-xs font-semibold uppercase tracking-widest text-red-500">Our Vision</span>
+            <h3 className="mt-3 text-2xl font-bold text-white">
+              To Be Nigeria&apos;s Leading <span className="text-red-500">Smart Estate</span> Developer
+            </h3>
+            <p className="mt-4 leading-relaxed text-gray-300">
+              We envision a Nigeria where every family lives in a secure, connected, and energy-efficient home — powered by smart technology and built with integrity.
+            </p>
+          </div>
+          <div className="rounded-2xl border border-white/10 bg-white/5 p-8 transition-all duration-300 hover:border-red-500/40">
+            <span className="text-xs font-semibold uppercase tracking-widest text-red-500">Our Mission</span>
+            <h3 className="mt-3 text-2xl font-bold text-white">
+              Deliver <span className="text-red-500">Modern, Secure</span> & Smart Homes
+            </h3>
+            <p className="mt-4 leading-relaxed text-gray-300">
+              To provide quality, smart-ready properties across Abuja and beyond — combining innovation, affordability, and trusted legal backing for every client.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Drone View Section (Faded Background) */}
+      <section className="relative overflow-hidden px-6 py-28">
+        <div className="absolute inset-0">
+          <Image
+            src="/droneview.png"
+            alt="Drone view of JK Murgan Estate"
+            fill
+            sizes="100vw"
+            className="object-cover opacity-30"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/85 to-black/40" />
+        </div>
+        <div className="relative z-10 mx-auto max-w-7xl">
+          <div className="max-w-2xl">
+            <span className="text-xs font-semibold uppercase tracking-widest text-red-500">
+              Masterplanned Estates
+            </span>
+            <h2 className="mt-3 text-3xl font-bold md:text-4xl">
+              Experience Living From a <span className="text-red-500">Higher Perspective</span>
+            </h2>
+            <p className="mt-5 leading-relaxed text-gray-300">
+              Our estates are thoughtfully masterplanned with wide access roads, green spaces, smart infrastructure, and secure perimeters — designed for modern families who value space, safety, and style.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link
+                href="/properties"
+                className="rounded-lg bg-red-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-red-700"
+              >
+                Explore Estates
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Office Section */}
+      <section className="mx-auto max-w-7xl px-6 py-20">
+        <div className="grid items-center gap-12 md:grid-cols-2">
+          <div>
+            <span className="text-xs font-semibold uppercase tracking-widest text-red-500">
+              Our Office
+            </span>
+            <h2 className="mt-3 text-3xl font-bold md:text-4xl">
+              Visit Us in <span className="text-red-500">Abuja</span>
+            </h2>
+            <p className="mt-5 leading-relaxed text-gray-300">
+              Our team is available to guide you through every step of your property journey — from inspection to documentation and smart-home setup.
+            </p>
+            <div className="mt-6 space-y-3 text-sm text-gray-300">
+              <p><span className="font-semibold text-white">Address:</span> D Pauli, Odili Cluster, River Park Estate, Abuja, Nigeria</p>
+              <p><span className="font-semibold text-white">Phone:</span> <a href="tel:08036772195" className="hover:text-red-500">08036772195</a></p>
+              <p><span className="font-semibold text-white">Email:</span> <a href="mailto:info@jkmurgan.com" className="hover:text-red-500">info@jkmurgan.com</a></p>
+              <p><span className="font-semibold text-white">Website:</span> <a href="https://jkmurgan.com" className="hover:text-red-500">jkmurgan.com</a></p>
+            </div>
+            <div className="mt-8">
+              <a
+                href="https://wa.me/2348036772195"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block rounded-lg bg-red-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-red-700"
+              >
+                Book an Inspection
+              </a>
+            </div>
+          </div>
+          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/5">
+            <Image
+              src="/office.png"
+              alt="JK Murgan Estate Office in Abuja"
+              width={1200}
+              height={800}
+              className="h-auto w-full object-cover"
+            />
+          </div>
+        </div>
+      </section>
+
       {/* Featured Properties */}
-      <section id="featured" className="mx-auto max-w-7xl px-6 py-16">
+      <section id="featured" className="mx-auto max-w-7xl px-6 pb-20">
         <div className="mb-10 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
           <div>
             <span className="text-xs font-semibold uppercase tracking-widest text-red-500">
