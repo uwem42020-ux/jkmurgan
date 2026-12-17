@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     siteName: "JK Murgan Estate",
     images: [
       {
-        url: "/og-image.png",
+        url: "/whatlogo.jpg",
         width: 1200,
         height: 630,
         alt: "JK Murgan Estate Logo",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     title: "JK Murgan Estate | Smart Real Estate in Abuja",
     description:
       "Smart homes, duplexes, and flats across Abuja.",
-    images: ["/og-image.png"],
+    images: ["/whatlogo.jpg"],
   },
 };
 
